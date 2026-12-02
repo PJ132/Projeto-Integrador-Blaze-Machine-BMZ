@@ -32,6 +32,8 @@ void comparar(float vol, float acel);
 // 2. FUNÇÃO DE CALLBACK: Executada automaticamente quando chega um dado no tópico assinado
 void callback(char* topic, byte* payload, unsigned int length) {
   JsonDocument doc;
+  Serial.write(payload, length);
+  Serial.println();
   DeserializationError error = deserializeJson(doc, payload, length);
 
   if (error) {
