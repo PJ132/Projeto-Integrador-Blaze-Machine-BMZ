@@ -1,8 +1,9 @@
-# Codigo pra ser testado
+# Codigo testado funcionando...
 ```cpp
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include <ArduinoJson.h>
+#include <math.h>
 
 const int IN1 = 0;
 const int IN2 = 1;
