@@ -1,4 +1,4 @@
-# ESP32 C3 Super mini: Codigo testado funcionando... Void compararNormal
+# ESP32 C3 Super mini: Void compararNormal
 ```cpp
 #include <WiFi.h>
 #include <PubSubClient.h>
