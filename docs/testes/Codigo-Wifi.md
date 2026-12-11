@@ -14,8 +14,8 @@ const int ENB = 6;
 
 
 // 1. CONFIGURAÇÕES DE REDE E BROKER MQTT
-const char* ssid = "LITEC";
-const char* password = "liteclitec";
+const char* ssid = "projetoIntegrador";
+const char* password = "integrador";
 const char* mqtt_server = "192.168.0.101"; // Alterar para o IP do Broker do laboratório
 const int mqtt_port = 1883;
 const char* mqtt_topic = "dados_volante";
@@ -252,8 +252,8 @@ const int ENB = 25;
 
 
 // 1. CONFIGURAÇÕES DE REDE E BROKER MQTT
-const char* ssid = "LITEC";
-const char* password = "liteclitec";
+const char* ssid = "projetoIntegrador";
+const char* password = "integrador";
 const char* mqtt_server = "192.168.0.101"; // Alterar para o IP do Broker do laboratório
 const int mqtt_port = 1883;
 const char* mqtt_topic = "dados_volante";
