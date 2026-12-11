@@ -139,7 +139,7 @@ void loop() {
   client.loop();
 }
 
-void comparar(float vol, float acel){
+void compararNormal(float vol, float acel){
   // Ponte H (ENA = motor esquerdo, ENB = motor direito)
   // SENTIDO DE ROTAÇÃO: PRA FRENTE: IN1 E IN3. PRA TRAS: IN2 E IN4.
  
@@ -477,8 +477,9 @@ void comparar(float vol, float acel){
 
 
 ## Funções Criadas
+### Funções Criadas: Comparar normal
 ```cpp
-void comparar(float vol, float acel){
+void compararNormal(float vol, float acel){
   // Ponte H (ENA = motor esquerdo, ENB = motor direito)
   // SENTIDO DE ROTAÇÃO: PRA FRENTE: IN1 E IN3. PRA TRAS: IN2 E IN4.
  
@@ -575,7 +576,106 @@ void comparar(float vol, float acel){
   }
 }
 ```
-### OBSERVAÇÕES
+### Funções Criadas: Comparar Invertido
+```cpp
+void compararInvertido(float vol, float acel){
+  // Ponte H (ENA = motor esquerdo, ENB = motor direito)
+  // SENTIDO DE ROTAÇÃO: PRA FRENTE: IN1 E IN3. PRA TRAS: IN2 E IN4.
+ 
+  // Acel considerando a zona morta de 0.08
+ if(acel > 0.92)
+    acel = 0.92;
+ if (acel < -0.92) 
+    acel = -0.92;
+  
+ int AcelPWM = 255/0.92 * fabs(acel);
+  if (fabs(acel) <= ZONA_MORTA){ // PARADO
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, LOW);
+    analogWrite(ENA, 0);
+    analogWrite(ENB, 0);
+
+  }
+
+  /*
+    REFERENCIA: DIANTEIRA
+    SEQUENCIA IF:
+    ACELERADOR 1
+    VOLANTE: 1, 0, -1
+  */
+  if(acel > ZONA_MORTA && vol > ZONA_MORTA){ // acelerador 1(frente), volante 1(direita).
+    if (AcelPWM >= 255)
+      AcelPWM = 255;
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, HIGH);
+    digitalWrite(IN4, LOW);
+    analogWrite(ENA, 0);
+    analogWrite(ENB, AcelPWM);
+  }
+  else if(acel > ZONA_MORTA && fabs(vol) <= ZONA_MORTA){ // acelerador 1(frente), volante 0(volante reto).
+    if (AcelPWM >= 255)
+      AcelPWM = 255;
+    digitalWrite(IN1, HIGH);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, HIGH);
+    digitalWrite(IN4, LOW);
+    analogWrite(ENA, AcelPWM);
+    analogWrite(ENB, AcelPWM);
+  }
+  else if(acel > ZONA_MORTA && vol < -ZONA_MORTA){ // acelerador 1(frente), volante -1(esquerda).
+    if (AcelPWM >= 255)
+    AcelPWM = 255;
+    digitalWrite(IN1, HIGH);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, LOW);
+    analogWrite(ENA, AcelPWM);
+    analogWrite(ENB, 0);
+  }
+
+
+  /*
+    REFERENCIA: TRASEIRA
+    SEQUENCIA IF:
+    ACELERADOR: -1.
+    VOLANTE: 1, 0, -1.
+  */
+  if(acel < -ZONA_MORTA && vol > ZONA_MORTA){ // acelerador -1(tras), volante 1(direita).
+    if (AcelPWM >= 255)
+    AcelPWM = 255;
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, HIGH);
+    analogWrite(ENA, 0);
+    analogWrite(ENB, AcelPWM);
+  }
+  else if(acel < -ZONA_MORTA && fabs(vol) <= ZONA_MORTA){ // acelerador -1(tras), volante 0(volante reto)
+    if (AcelPWM >= 255)
+    AcelPWM = 255;
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, HIGH);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, HIGH);
+    analogWrite(ENA, AcelPWM);
+    analogWrite(ENB, AcelPWM);
+  }
+  else if(acel < -ZONA_MORTA && vol < -ZONA_MORTA){ // acelerador -1(tras), volante -1(esquerda).
+    if (AcelPWM >= 255)
+    AcelPWM = 255;
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, HIGH);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, LOW);
+    analogWrite(ENA, AcelPWM);
+    analogWrite(ENB, 0);
+  }
+}
+```
+#### OBSERVAÇÕES
 Utilizei regra de 3 no lugar do maps, pois achei melhor e queria testar.
 Lógica utilizada: 
 1 - 255
