@@ -35,13 +35,11 @@ Descrever, de forma objetiva, a solução escolhida pela equipe.
 Exemplo:
 
 - arquitetura de tração: Dois Motores DC;
-- direção: ____________________;
-- controlador principal: ____________________;
+- direção: Tração direcional;
+- controlador principal: ESP32 C3 SuperMini;
 - driver de motores: L298N;
 - câmera embarcada: Telefone;
 - estratégia de alimentação: Bateria;
-- sensores adicionais, se houver: ____________________;
-- recursos de automação, se houver: ____________________.
 
 ---
 
