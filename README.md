@@ -41,25 +41,8 @@ Desenvolver um veículo terrestre em pequena escala para participação na Compe
 
 ## 3. Arquitetura geral
 
-Inserir aqui um diagrama da arquitetura do sistema ou um link para o arquivo correspondente em `docs/arquitetura/`.
-
-Exemplo de organização:
-
-```text
-Volante da organização
-        |
-        | UDP
-        v
-      ESP32
-        |
-        +--> controle dos motores
-        +--> sensores
-        +--> atuadores
-        |
-        +--> MQTT --> telemetria
-
-Celular embarcado --> transmissão de vídeo
-```
+link da arquitetura
+[docs/arquitetura/](https://github.com/PJ132/Projeto-Integrador-Blaze-Machine-BMZ/blob/83631643438e5341fca1f83ca0dd03557453b00f/docs/Arquitetura%20Geral%20BMZ.drawio%20(8).png)
 
 ### Subsistemas
 
