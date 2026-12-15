@@ -30,10 +30,6 @@ Desenvolver um veículo terrestre em pequena escala para participação na Compe
 
 ## 2. Conceito da solução
 
-Descrever, de forma objetiva, a solução escolhida pela equipe.
-
-Exemplo:
-
 - arquitetura de tração: Dois Motores DC;
 - direção: Tração direcional;
 - controlador principal: ESP32 C3 SuperMini;
