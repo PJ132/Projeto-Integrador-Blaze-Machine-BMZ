@@ -46,11 +46,11 @@ link da arquitetura
 
 ### Subsistemas
 
-- **Mecânica:** descrever resumidamente.
-- **Eletrônica:** descrever resumidamente.
-- **Software:** descrever resumidamente.
-- **Comunicação:** descrever resumidamente.
-- **Alimentação:** descrever resumidamente.
+- **Mecânica:** o nosso carrinho é composto por um chassi de duas rodas motrizes, um suporte para bateria com chave on/off, dois motores DC e uma roda boba para auxiliar no equilíbrio.
+- **Eletrônica:** Composto pelo ESP32 C3 SuperMini, responsável pelo controle principal do sistema, pelo driver de motores L298N, que realiza o acionamento dos dois motores DC, além dos cabos jumpers e um mini protoboard.
+- **Software:** Desenvolvido em C++ e feito pelo programa "Arduino IDE", responsável pelo processamento dos comandos recebidos, controle da movimentação do carrinho e gerenciamento dos motores por meio do ESP32 C3 SuperMini.
+- **Comunicação:** Realizada por meio de uma conexão Wi-Fi, utilizando o protocolo MQTT para transmitir os comandos de controle entre o sistema e o carrinho. Além disso, utiliza um celular com o aplicativo IP Webcam para realizar a transmissão de vídeo.
+- **Alimentação:** Realizada por meio de uma bateria de lítio 18650 com 12V, responsável por fornecer energia aos componentes eletrônicos e aos motores do carrinho.
 
 ---
 
@@ -60,15 +60,15 @@ Atualizar esta seção ao longo do projeto.
 
 ### Concluído
 
-- [ ] Definição da arquitetura geral
-- [ ] Projeto mecânico inicial
-- [ ] Diagrama elétrico inicial
-- [ ] Comunicação com o sistema da organização
-- [ ] Controle dos motores em bancada
-- [ ] Integração mecânica
-- [ ] Integração eletroeletrônica
-- [ ] Teste do veículo em movimento
-- [ ] Integração da câmera
+- [X] Definição da arquitetura geral
+- [X] Projeto mecânico inicial
+- [X] Diagrama elétrico inicial
+- [X] Comunicação com o sistema da organização
+- [X] Controle dos motores em bancada
+- [X] Integração mecânica
+- [X] Integração eletroeletrônica
+- [X] Teste do veículo em movimento
+- [X] Integração da câmera
 - [ ] Outros: ____________________
 
 ### Em desenvolvimento
